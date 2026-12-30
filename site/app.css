@@ -100,4 +100,4 @@ details{border-top:1px solid var(--line);padding-top:10px}summary{cursor:pointer
 .login{position:fixed;inset:0;display:grid;place-items:center;background:var(--wine);padding:16px;overflow:auto}.login form{background:var(--bg);border-radius:20px;padding:26px 22px;width:100%;max-width:400px;display:grid;gap:14px}.login h1{font-size:30px}
 #toast .toast{position:fixed}
 main.so{grid-template-columns:minmax(0,1fr)!important;grid-row:1/-1}main.so #cli{padding:0;background:var(--soft)}main.so .phone{max-width:640px;max-height:none;border:0;border-radius:0;box-shadow:none}
-.hero>div{padding-top:24px}.hero>.lang+div{padding-top:66px}.hero>img~div{padding-top:16px}
+.hero>div{padding-top:24px}.hero>.lang+div{padding-top:66px}.hero>img~div,.hero>img~.lang+div{padding-top:16px}
