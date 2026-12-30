@@ -66,7 +66,7 @@ Seis temas usam os mesmos dados e o mesmo fluxo de pedido: 01 Editorial (padrão
 
 1. No SQL Editor do projeto `cardapio-digital`, rode `select novo_convite();` e copie o código. Cada código vale uma vez.
 2. Em `/painel`, crie a conta, confirme o e-mail e informe o nome da casa e o código.
-3. Os primeiros passos levam a casa até o cardápio publicado: dados, atendimento, categorias, produtos, tema e publicação. Antes de publicar, o endereço não aceita pedidos.
+3. Os primeiros passos levam a casa até o cardápio publicado: dados, identidade, tema, atendimento, produtos e publicação. Antes de publicar, o endereço não aceita pedidos.
 
 ## Configurar no Supabase
 
