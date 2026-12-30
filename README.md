@@ -23,6 +23,7 @@ Seis temas usam os mesmos dados e o mesmo fluxo de pedido: 01 Editorial (padrão
 
 - No painel, em Aparência, tocar em um tema mostra a prévia. Só "Salvar tema" muda o que o cliente vê.
 - O tema fica em `menu.shop.tema`, no mesmo registro do cardápio, sem mudança no banco. Casa sem tema usa o 01.
+- Por enquanto, o cliente também pode trocar o tema no topo do cardápio. Vale só no aparelho dele. Para retirar, mude `TROCA` para `false` no `app.js`.
 - As cores, letras e bordas são variáveis no começo de cada bloco de `site/temas.css`. Nome e letras ficam em `TEMAS`, no `app.js`.
 - O primeiro item destacado de cada categoria ganha a foto grande nos temas 01 e 04.
 
