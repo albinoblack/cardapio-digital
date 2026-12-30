@@ -2,17 +2,39 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <title>Painel do cardápio</title>
 <meta name="robots" content="noindex">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/app.css">
 <link rel="stylesheet" href="/temas.css">
+<link rel="stylesheet" href="/painel.css">
+<link rel="icon" href="/icone.svg" type="image/svg+xml">
+<link rel="modulepreload" href="/js/base.js">
+<link rel="modulepreload" href="/js/cliente.js">
+<link rel="modulepreload" href="/js/dados.js">
+<link rel="modulepreload" href="/js/idiomas.js">
+<link rel="modulepreload" href="/js/rede.js">
+<link rel="modulepreload" href="/js/painel.js">
+<link rel="modulepreload" href="/js/gravar.js">
+<link rel="modulepreload" href="/js/juntar.js">
+<link rel="modulepreload" href="/js/pedidos.js">
+<link rel="modulepreload" href="/js/pag-inicio.js">
+<link rel="modulepreload" href="/js/pag-pedidos.js">
+<link rel="modulepreload" href="/js/pag-produtos.js">
+<link rel="modulepreload" href="/js/pag-aparencia.js">
+<link rel="modulepreload" href="/js/pag-ajustes.js">
+<link rel="modulepreload" href="/js/pag-guia.js">
+<link rel="modulepreload" href="/js/login.js">
 </head><body data-app="painel">
 <div id="login" class="login" hidden></div>
-<nav class="top" aria-label="Visões" hidden><b>Cardápio digital</b><button data-go="cliente">Prévia</button><button data-go="dono">Painel</button></nav>
 <main data-v="dono" hidden>
-<section id="cli" aria-label="Cardápio"><div class="phone"><div class="scr" id="scr"><header class="topo" id="hero"></header><div class="busca" id="busca" hidden><input id="q" type="search" placeholder="Buscar no cardápio" aria-label="Buscar no cardápio"><button id="fechaq" data-a="busca">Fechar</button></div>
+<section id="own" aria-label="Painel do estabelecimento">
+<aside id="lateral"></aside>
+<div class="centro"><header id="cab"></header><div class="corpo" id="obody"></div></div>
+<div id="baixo" role="navigation" aria-label="Painel"></div>
+<div id="osheet"></div>
+</section>
+<section id="cli" aria-label="Cardápio"><div id="pv"></div><div class="phone"><div class="scr" id="scr"><header class="topo" id="hero"></header><div class="busca" id="busca" hidden><input id="q" type="search" placeholder="Buscar no cardápio" aria-label="Buscar no cardápio"><button id="fechaq" data-a="busca">Fechar</button></div>
 <nav class="chips" id="chips" aria-label="Categorias"></nav><div id="track"></div><div id="list"></div></div><aside id="lado"></aside><div id="cart"></div><div id="csheet"></div></div></section>
-<section id="own" aria-label="Painel do dono"><div class="head"><div class="row w"><h1>Painel do dono</h1><span class="mut" id="estado" role="status">Mudou aqui, muda no cardápio</span></div><div class="tabs" id="tabs"></div></div><div class="body" id="obody"></div><div id="osheet"></div></section>
 </main>
 <div id="toast" role="status"></div>
 <script src="/qrcode.js"></script>
