@@ -3,14 +3,15 @@
 <title>Painel do cardápio</title>
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/app.css">
+<link rel="stylesheet" href="/temas.css">
 </head><body data-app="painel">
 <div id="login" class="login" hidden></div>
 <nav class="top" aria-label="Visões" hidden><b>Cardápio digital</b><button data-go="cliente">Prévia</button><button data-go="dono">Painel</button></nav>
 <main data-v="dono" hidden>
-<section id="cli" aria-label="Cardápio"><div class="phone"><div class="scr" id="scr"><header class="hero" id="hero"></header><div id="track"></div>
-<div class="bar"><input id="q" type="search" placeholder="Buscar no cardápio" aria-label="Buscar no cardápio"><div class="chips" id="chips"></div></div><div id="list"></div></div><div id="cart"></div><div id="csheet"></div></div></section>
+<section id="cli" aria-label="Cardápio"><div class="phone"><div class="scr" id="scr"><header class="topo" id="hero"></header><div class="busca" id="busca" hidden><input id="q" type="search" placeholder="Buscar no cardápio" aria-label="Buscar no cardápio"><button id="fechaq" data-a="busca">Fechar</button></div>
+<nav class="chips" id="chips" aria-label="Categorias"></nav><div id="track"></div><div id="list"></div></div><aside id="lado"></aside><div id="cart"></div><div id="csheet"></div></div></section>
 <section id="own" aria-label="Painel do dono"><div class="head"><div class="row w"><h1>Painel do dono</h1><span class="mut" id="estado" role="status">Mudou aqui, muda no cardápio</span></div><div class="tabs" id="tabs"></div></div><div class="body" id="obody"></div><div id="osheet"></div></section>
 </main>
 <div id="toast" role="status"></div>
