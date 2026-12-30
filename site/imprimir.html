@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Imprimir cardápio</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;800&display=swap">
+<style>
+@page{size:A4;margin:14mm}
+*{box-sizing:border-box}body{margin:0 auto;max-width:190mm;padding:20px 16px;background:#fff;color:#1d1012;font:15px/1.4 Figtree,system-ui,sans-serif;color-scheme:light}
+h1,h2{font-family:Gabarito,Figtree,sans-serif;font-weight:800;line-height:1.1;margin:0}
+#barra{display:flex;gap:12px;align-items:center;margin-bottom:20px}button{font:600 16px Figtree,sans-serif;min-height:46px;padding:0 20px;border:0;border-radius:12px;background:#c81e2c;color:#fff;cursor:pointer}
+header{border-bottom:3px solid;padding-bottom:12px;margin-bottom:16px;display:flex;justify-content:space-between;gap:20px;align-items:end}header h1{font-size:38px}header p{margin:4px 0 0}header svg{width:26mm;height:26mm;flex:none}
+#menu{columns:2;column-gap:10mm}section{margin-bottom:16px}h2{font-size:22px;margin-bottom:8px;break-after:avoid}
+.i{break-inside:avoid;margin-bottom:10px}.l{display:flex;justify-content:space-between;gap:10px;font-weight:700}.l span:last-child{white-space:nowrap}.i p{margin:1px 0;font-size:13.5px}.i .o{display:flex;justify-content:space-between;font-size:13.5px}
+#mesas{display:grid;grid-template-columns:repeat(3,1fr);gap:6mm}.m{border:1.5px dashed #999;border-radius:4mm;padding:5mm;text-align:center;break-inside:avoid}.m svg{width:100%;height:auto}.m b{font:800 24px Gabarito,sans-serif;display:block}
+@media(max-width:560px){#menu{columns:1}#mesas{grid-template-columns:repeat(2,1fr)}}
+@media print{#barra{display:none}body{padding:0;max-width:none}#menu{columns:2}#mesas{grid-template-columns:repeat(3,1fr)}}
+</style></head><body>
+<div id="barra"><button id="ok">Imprimir</button><span>Ou escolha "Salvar como PDF" na janela de impressão.</span></div>
+<div id="folha"></div>
+<script src="/qrcode.js"></script><script src="/imprimir.js"></script>
+</body></html>
