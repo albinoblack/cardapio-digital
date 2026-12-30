@@ -63,6 +63,7 @@ export function estado() {
   const k = situacao(), [i, n] = ESTADOS[k];
   e.className = 'estado e-' + k;
   e.innerHTML = `${ic(i, 16)}<span>${n}</span>`;
+  e.setAttribute('aria-label', n);
   e.title = k === 'erro' ? G.erro + ' Toque para tentar de novo.' : k === 'offline' ? 'O que você mudar fica guardado neste aparelho e é salvo quando a conexão voltar.' : k === 'conflito' ? 'Toque para comparar as versões.' : '';
   e.disabled = !['erro', 'conflito', 'offline'].includes(k);
 }
@@ -114,7 +115,7 @@ const valor = (campo, v) => {
 const conflitoHTML = () => {
   const c = G.conflito;
   if (!c) return '';
-  return `<form class="in" id="fconflito"><h2>O cardápio também foi mudado em outro aparelho</h2><p class="mut">${resumoConflito()}. Escolha qual versão vale em cada um. O resto já foi juntado e nada se perde até você decidir.</p>
+  return `<form class="in" id="fconflito"><h2>O cardápio também foi mudado em outro aparelho</h2><p class="mut">${resumoConflito()}. Escolha qual versão vale em cada um. O resto se junta sozinho, e nada se perde até você decidir.</p>
 <div class="disputas">${c.lista.map((x, i) => `<fieldset><legend>${esc(x.nome || 'Estabelecimento')}${x.campo ? ', ' + (NOMES[x.campo] || x.campo) : ''}</legend>${[['meu', 'Neste aparelho'], ['deles', 'No outro aparelho']].map(([k, n]) => `<label><input type="radio" name="d${i}" data-chave="${esc(x.chave)}" value="${k}" ${c.escolhas[x.chave] === k ? 'checked' : ''}><span><small>${n}</small>${valor(x.campo, x[k])}</span></label>`).join('')}</fieldset>`).join('')}</div>
 <p class="err" id="err" role="alert"></p><div class="acoes-f"><button type="button" class="bt2" data-a="close">Decidir depois</button><button class="bt1">Salvar escolhas</button></div></form>`;
 };
