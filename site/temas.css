@@ -11,6 +11,7 @@ color-scheme:light;container-type:inline-size;position:relative;width:100%;backg
 .acoes{display:flex;align-items:center;flex:none;margin-right:-8px;color:var(--redt)}.acoes select{width:auto;min-width:46px;border:0;background:none;padding:0 2px;font-size:15px;min-height:44px}.acoes option{color:#222;background:#fff}
 .ic{width:44px;padding:0;display:grid;place-items:center}
 .st{display:flex;flex-wrap:wrap;font-size:16px}.st span+span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--redt);margin:0 9px;vertical-align:.14em}
+.phone .troca{position:relative;display:flex;align-items:center;gap:4px;min-width:44px;min-height:44px;margin:-9px 0 -9px auto;font-size:16px;font-weight:600;color:var(--redt)}.troca span::before{content:none!important}.phone .troca select{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;cursor:pointer;font-size:16px}.troca option{color:#222;background:#fff}.troca:has(:focus-visible){outline:3px solid var(--blue);border-radius:6px}.st{align-items:center}
 .busca{display:flex;gap:4px;padding:0 var(--lado) 10px}.busca input{flex:1}.busca button{color:var(--redt);padding:0 10px}
 .phone input,.phone textarea{border-color:var(--mut);border-width:1px;background:transparent;border-radius:8px;color:var(--ink)}.phone ::placeholder{color:var(--mut);opacity:1}
 .chips{position:sticky;top:0;z-index:4;background:var(--bg);display:flex;overflow-x:auto;scrollbar-width:none;padding:0 calc(var(--lado) - 6px);gap:4px}
@@ -28,7 +29,7 @@ color-scheme:light;container-type:inline-size;position:relative;width:100%;backg
 .semfoto{grid-template-columns:0 minmax(0,1fr) auto}.it.semfoto{column-gap:0}.it.semfoto .mais{margin-left:14px}
 .off .pic{filter:grayscale(1);opacity:.55}.phone .off h3,.off .pr{color:var(--mut)}
 .heroi{grid-template:"f f" auto "n v" auto "d m" auto/minmax(0,1fr) auto;margin:0;padding:0 var(--lado) 18px}.heroi .pic{margin:0 calc(var(--lado)*-1) 14px;aspect-ratio:4/3;border-radius:0;position:relative}
-.heroi h3{font-size:33px;font-weight:600}.heroi .pr{font-size:20px;align-self:center}.heroi p{font-size:16px;-webkit-line-clamp:4;padding-right:10px}.heroi+.it{border-top:1px solid var(--red)}.selo{display:none}
+:is([data-tema="01"],[data-tema="04"]) .heroi .pr small{display:block;text-align:right}.heroi h3{font-size:clamp(28px,8.6cqi,33px);font-weight:600}.heroi .pr{font-size:20px;align-self:center}.heroi p{font-size:16px;-webkit-line-clamp:4;padding-right:10px}.heroi+.it{border-top:1px solid var(--red)}.selo{display:none}
 .heroi.semfoto{padding-top:16px}
 .fim{padding:26px var(--lado) 34px;color:var(--mut);font-size:14px;text-align:center}
 /* sacola */
