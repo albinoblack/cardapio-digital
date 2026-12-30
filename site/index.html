@@ -1,7 +1,10 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
-<title>Cardápio digital Pitangueira</title>
-<meta name="claude:search" content="Protótipo navegável de cardápio digital para restaurantes, cafés e pousadas, em português, com um café fictício. O cliente vê categorias, pratos, preços e monta um pedido na mesa; o dono edita itens, categorias, disponibilidade e acompanha pedidos. Visual vermelho pitanga com fotos dos pratos. Também chamado de menu digital, menu por QR code ou app de pedidos para restaurante.">
+<title>Cardápio digital, demonstração</title>
+<meta name="description" content="Demonstração de cardápio digital para restaurantes, cafés e pousadas. Veja o cardápio como cliente e edite como dono.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Cardápio digital, demonstração">
+<meta property="og:description" content="Veja o cardápio como cliente e edite como dono.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;800&display=swap">
 <style>
@@ -21,14 +24,13 @@ textarea{min-height:76px;resize:vertical;display:block}
 label{display:block;font-weight:600;font-size:14px}label>input,label>select,label>textarea{margin-top:5px;font-weight:400}
 svg,img{display:block}
 .pri{background:var(--red);color:#fff}.sec{background:var(--soft);color:var(--redt)}.lnk{color:var(--redt);padding:0 8px}
-.sup{display:inline-block;border:1.5px dashed var(--blue);color:var(--blue);border-radius:8px;padding:1px 7px;font-size:13px;font-weight:600;white-space:nowrap}
 .note{border:1.5px dashed var(--blue);color:var(--blue);background:var(--blueb);border-radius:12px;padding:10px 12px;font-size:14px}
-nav.top{display:flex;gap:4px;background:var(--wine);color:#fff;padding:6px max(10px,env(safe-area-inset-left));align-items:center}
+nav.top{display:flex;min-height:56px;gap:4px;background:var(--wine);color:#fff;padding:6px max(10px,env(safe-area-inset-left));align-items:center}
 nav.top b{font:800 18px Gabarito,sans-serif;margin:0 auto 0 6px}
 nav.top button{padding:0 13px;color:#ffd9d3}nav.top button[aria-pressed=true]{background:#fff;color:var(--wine)}
 main{display:grid;grid-template-columns:minmax(0,1fr);min-height:0}
 main>section{min-height:0;display:none}
-main[data-v=cliente] #cli,main[data-v=dono] #own,main[data-v=falta] #todo{display:flex}
+main[data-v=cliente] #cli,main[data-v=dono] #own{display:flex}
 #cli{background:var(--red);justify-content:center}
 .phone{position:relative;width:100%;max-width:480px;background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
 .scr{overflow-y:auto;flex:1;overscroll-behavior:contain}
@@ -63,7 +65,7 @@ main[data-v=cliente] #cli,main[data-v=dono] #own,main[data-v=falta] #todo{displa
 .ln small,.mut{color:var(--mut);font-size:14px}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;font-size:13px;color:var(--mut)}.steps span{border-top:5px solid var(--line);padding-top:5px}.steps .on{border-color:var(--red);color:var(--ink);font-weight:600}
 .track{margin:16px 16px 0;padding:14px;border-radius:14px;background:var(--soft);display:grid;gap:10px}
-#own,#todo{flex-direction:column;position:relative}
+#own{flex-direction:column;position:relative}
 .head{padding:20px 20px 0;display:grid;gap:10px;border-bottom:1px solid var(--line)}
 .head h1{font-size:32px}.tabs{display:flex;gap:2px;margin-left:-10px}.tabs button{border-radius:0;border-bottom:3px solid transparent;color:var(--mut);padding:0 10px}.tabs button[aria-pressed=true]{color:var(--redt);border-color:var(--redt)}
 .body{flex:1;overflow-y:auto;padding:16px 20px 90px}
@@ -86,40 +88,19 @@ main[data-v=cliente] #cli,main[data-v=dono] #own,main[data-v=falta] #todo{displa
 .opt input{width:20px;height:20px;min-height:0;margin:2px 0 0;accent-color:#c81e2c}.opt span span{display:block;font-weight:400;color:var(--mut)}
 .toast{position:absolute;left:16px;right:16px;bottom:16px;z-index:9;background:var(--wine);color:#fff;border-radius:14px;padding:4px 6px 4px 16px;display:flex;align-items:center;justify-content:space-between;min-height:52px;max-width:460px;margin:auto}.toast button{color:#ffd45e}
 #own .sheet>div{max-width:640px}
-#todo .body{padding-top:24px}#todo article{max-width:760px}#todo h1{font-size:34px}#todo h2{font-size:22px;margin:30px 0 4px}
-#todo ol,#todo ul{padding:0;margin:0;list-style:none}#todo li{padding:12px 0;border-bottom:1px solid var(--line)}#todo li b{display:block;font-size:17px}#todo a{color:var(--redt)}
 @media(min-width:960px){
 main{grid-template-columns:minmax(400px,40%) minmax(0,1fr)}
 main #cli{display:flex;padding:22px;align-items:center}main[data-v=cliente] #own{display:flex}
 .phone{max-width:400px;height:100%;max-height:850px;border-radius:44px;border:10px solid #240509;box-shadow:0 24px 60px #3a050bb0}
-nav.top [data-go=cliente]{display:none}
+nav.top [data-go]{display:none}
 }
 @media(max-width:480px){.or{grid-template-columns:44px minmax(0,1fr)}.or .act{grid-column:2;justify-content:space-between}nav.top b{display:none}nav.top{justify-content:center}.head{padding:14px 16px 0}.head h1{font-size:27px}.body{padding-inline:16px}}
 </style></head><body>
-<nav class="top" aria-label="Visões do protótipo"><b>Protótipo</b><button data-go="cliente">Cliente</button><button data-go="dono">Dono</button><button data-go="falta">O que falta</button></nav>
+<nav class="top" aria-label="Visões da demonstração"><b>Demonstração</b><button data-go="cliente">Cliente</button><button data-go="dono">Dono</button></nav>
 <main data-v="cliente">
 <section id="cli" aria-label="Visão do cliente"><div class="phone"><div class="scr" id="scr"><header class="hero" id="hero"></header><div id="track"></div>
 <div class="bar"><input id="q" type="search" placeholder="Buscar no cardápio" aria-label="Buscar no cardápio"><div class="chips" id="chips"></div></div><div id="list"></div></div><div id="cart"></div><div id="csheet"></div></div></section>
 <section id="own" aria-label="Visão do dono"><div class="head"><div class="row w"><h1>Painel do dono</h1><span class="mut">Mudou aqui, muda no cardápio</span></div><div class="tabs" id="tabs"></div></div><div class="body" id="obody"></div><div id="osheet"></div><div id="toast" role="status"></div></section>
-<section id="todo" aria-label="O que falta"><div class="body"><article>
-<h1>O que falta para virar produto</h1>
-<ol>
-<li><b>Banco de dados e login do dono</b>Hoje tudo fica salvo só no navegador de quem abriu. O que o dono muda num aparelho ainda não aparece em outro.</li>
-<li><b>Link e QR code por estabelecimento e por mesa</b>Cada casa precisa de um endereço próprio, que o cliente abre sem instalar nada.</li>
-<li><b>Pedido por WhatsApp de verdade</b>Cadastrar o número da casa e abrir a conversa com a mensagem pronta. É o cliente quem toca em enviar.</li>
-<li><b>Tamanhos e adicionais</b>Ponto da carne, leite vegetal, meia porção. O protótipo só tem observação em texto.</li>
-<li><b>Versão para imprimir</b>Belo Horizonte exige uma versão impressa ou um tablet além do QR code (<a href="https://diariodocomercio.com.br/legislacao/procon-bh-blitz-cardapio-impresso/">Lei municipal 11.945</a>). Em São Paulo, um projeto parecido foi <a href="https://www.seudinheiro.com/2026/seu-negocio/pode-apontar-o-celular-cardapio-impresso-nao-sera-obrigatorio-em-sp-cbcb/">vetado</a>.</li>
-<li><b>Pedido na mesa, na etapa seguinte</b>Painel ao vivo na cozinha, com aviso por som ou impressão. As telas já estão no protótipo.</li>
-<li><b>Fotos da casa e tradução</b>As fotos atuais são de banco de imagens. Cada casa precisa das próprias. Inglês e espanhol ajudam em pousadas.</li>
-<li><b>Cobrança e teste com donos</b>Definir o preço da assinatura e mostrar o protótipo a alguns donos antes de construir o resto.</li>
-</ol>
-<h2>O que é suposição minha</h2><p class="mut">No protótipo, esses pontos aparecem com a marca <span class="sup">Suposição</span></p>
-<ul>
-<li><b>O cliente informa nome e mesa ou quarto, e paga no caixa</b>Sem entrega em casa e sem pagamento no celular por enquanto.</li>
-<li><b>Taxa de serviço de 10%, opcional</b>O cliente pode tirar. O dono pode desligar.</li>
-<li><b>Quatro etapas no pedido na mesa</b>Recebido, em preparo, pronto e entregue.</li>
-<li><b>Um único dono com acesso a tudo</b>Sem contas separadas para garçom e cozinha.</li>
-</ul><h2>Créditos das fotos</h2><p class="mut">Fotos gratuitas do Pexels, só para ilustrar. No produto, cada casa usa as próprias fotos.</p><p id="cred" style="margin-top:10px"></p></article></div></section>
 </main>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -159,11 +140,11 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));return true}catc
 const it=id=>S.items.find(i=>i.id===id),live=()=>S.cart.filter(l=>it(l.id)?.on);
 const sum=()=>live().reduce((a,l)=>a+it(l.id).price*l.q,0),fee=()=>S.shop.fee&&S.tip?Math.round(sum()*10)/100:0;
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-const SUP='<span class="sup">Suposição</span>',X='<button class="x" data-a="close" aria-label="Fechar">✕</button>';
+const X='<button class="x" data-a="close" aria-label="Fechar">✕</button>';
 /* cliente */
 const steps=o=>`<div class="steps">${FLOW.map((f,i)=>`<span class="${i<=o.st?'on':''}">${f}</span>`).join('')}</div>`;
-function head(){$('hero').innerHTML='<img src="fotos/capa.jpg" alt="">'+`<div><h1>${esc(S.shop.name)}</h1><p>${esc(S.shop.line)}</p><div class="st"><span>${S.shop.open?'Aberto agora':'Fechado agora'}</span><span>${esc(S.shop.hours)}</span>${S.shop.mode==='mesa'?'<span>Mesa 4</span>':''}</div><p style="font-size:13px;margin-top:8px">Estabelecimento fictício, criado para o protótipo</p></div>`;
-const o=S.orders.find(o=>o.n===S.mine);$('track').innerHTML=o?`<div class="track" role="status"><div class="row"><b>Seu pedido nº ${o.n}</b>${SUP}</div>${steps(o)}${o.st===3?'<button class="sec" data-a="done">Dispensar</button>':''}</div>`:''}
+function head(){$('hero').innerHTML='<img src="fotos/capa.jpg" alt="">'+`<div><h1>${esc(S.shop.name)}</h1><p>${esc(S.shop.line)}</p><div class="st"><span>${S.shop.open?'Aberto agora':'Fechado agora'}</span><span>${esc(S.shop.hours)}</span>${S.shop.mode==='mesa'?'<span>Mesa 4</span>':''}</div><p style="font-size:13px;margin-top:8px">Estabelecimento fictício, criado para demonstração</p></div>`;
+const o=S.orders.find(o=>o.n===S.mine);$('track').innerHTML=o?`<div class="track" role="status"><div class="row"><b>Seu pedido nº ${o.n}</b></div>${steps(o)}${o.st===3?'<button class="sec" data-a="done">Dispensar</button>':''}</div>`:''}
 function list(){const q=norm($('q').value.trim()),hit=i=>!q||norm(i.name+' '+i.desc+' '+i.tags.join(' ')).includes(q);
 const g=S.cats.map(c=>[c,S.items.filter(i=>i.cat===c.id&&hit(i))]).filter(x=>x[1].length),st=q?[]:S.items.filter(i=>i.star&&i.on);
 $('chips').innerHTML=g.map(([c],i)=>`<button data-a="jump" data-id="${c.id}" aria-current="${!i}">${esc(c.name)}</button>`).join('');
@@ -171,20 +152,20 @@ $('list').innerHTML=(st.length?`<div class="cat"><h2>Mais pedidos</h2></div><div
 function cart(){const n=live().reduce((a,l)=>a+l.q,0);$('cart').innerHTML=n&&S.shop.mode!=='ver'?`<div class="cart"><button class="pri" data-a="cart"><span>Ver pedido (${n})</span><span>${brl(sum())}</span></button></div>`:''}
 function sheetHTML(){const s=U.cs;if(!s)return'';
 if(s.k==='item'){const i=it(s.id);if(!i)return'';const can=i.on&&S.shop.open&&S.shop.mode!=='ver';return`<div class="big">${pic(i)}</div><div class="in"><h2>${esc(i.name)}</h2><p>${esc(i.desc)}</p>${i.tags[0]?`<p class="mut">${esc(i.tags.join(', '))}</p>`:''}<b style="font-size:22px">${brl(i.price)}</b>${can?`<label>Alguma observação?<textarea id="obs" maxlength="140" placeholder="Ex.: sem cebola">${esc(s.obs)}</textarea></label><div class="row"><div class="qty"><button data-a="q-" aria-label="Diminuir">−</button><b>${s.q}</b><button data-a="q+" aria-label="Aumentar">+</button></div><button class="pri" style="flex:1" data-a="add">Adicionar ${brl(i.price*s.q)}</button></div>`:`<p class="note">${!i.on?'Este item está esgotado hoje.':!S.shop.open?'A casa está fechada. Você pode ver o cardápio, mas não pedir.':'Gostou? Chame alguém da equipe para pedir.'}</p>`}</div>`}
-if(s.k==='cart'){const w=S.shop.mode==='zap',L=live();return`<div class="in"><h2>Seu pedido</h2>${L.length?L.map(l=>{const i=it(l.id),x=S.cart.indexOf(l);return`<div class="ln"><div><b>${esc(i.name)}</b><br><small>${brl(i.price*l.q)}${l.obs?' · '+esc(l.obs):''}</small></div><div class="qty"><button data-a="l-" data-i="${x}" aria-label="Diminuir ${esc(i.name)}">−</button><b>${l.q}</b><button data-a="l+" data-i="${x}" aria-label="Aumentar ${esc(i.name)}">+</button></div></div>`}).join(''):'<p>Seu pedido está vazio.</p>'}${L.length?`${S.shop.fee?`<div class="row w"><button class="sw" role="switch" aria-checked="${S.tip}" data-a="tip">Serviço opcional de 10%</button><span>${brl(fee())}</span></div>`:''}<div class="row" style="font-size:20px"><b>Total</b><b>${brl(sum()+fee())}</b></div>${w?`<div class="g2"><label>Seu nome<input id="who" maxlength="40" autocomplete="off" value="${esc(S.who)}"></label><label>Mesa ou quarto<input id="where" maxlength="30" autocomplete="off" placeholder="Ex.: mesa 4" value="${esc(S.where)}"></label></div><p class="err" id="cerr" role="alert"></p>`:''}<p class="note"><b>Suposição:</b> ${w?'a casa precisa do nome e do lugar para entregar, e o pagamento é no caixa.':'o pedido vai direto para a cozinha e o pagamento é no caixa.'}</p><button class="pri" data-a="send" ${S.shop.open?'':'disabled'}>${S.shop.open?(w?'Ver mensagem do WhatsApp':'Enviar para a cozinha'):'A casa está fechada'}</button>`:''}</div>`}
-if(s.k==='zap')return`<div class="in"><h2>Mensagem para a casa</h2><p class="mut">No produto, isto abriria o WhatsApp do restaurante. Aqui nada é enviado.</p><p style="white-space:pre-wrap;background:var(--soft);border-radius:14px;padding:14px">${esc(s.t)}</p><button class="pri" data-a="close">Voltar ao cardápio</button></div>`;
-const o=S.orders.find(o=>o.n===s.n);return`<div class="in"><h2>Pedido nº ${s.n} enviado</h2><p>A cozinha já recebeu. Acompanhe por aqui e pague no caixa.</p>${o?steps(o):''}<p class="note"><b>Suposição:</b> para ver o outro lado, abra Dono, aba Pedidos, e avance a etapa.</p><button class="pri" data-a="close">Voltar ao cardápio</button></div>`}
+if(s.k==='cart'){const w=S.shop.mode==='zap',L=live();return`<div class="in"><h2>Seu pedido</h2>${L.length?L.map(l=>{const i=it(l.id),x=S.cart.indexOf(l);return`<div class="ln"><div><b>${esc(i.name)}</b><br><small>${brl(i.price*l.q)}${l.obs?' · '+esc(l.obs):''}</small></div><div class="qty"><button data-a="l-" data-i="${x}" aria-label="Diminuir ${esc(i.name)}">−</button><b>${l.q}</b><button data-a="l+" data-i="${x}" aria-label="Aumentar ${esc(i.name)}">+</button></div></div>`}).join(''):'<p>Seu pedido está vazio.</p>'}${L.length?`${S.shop.fee?`<div class="row w"><button class="sw" role="switch" aria-checked="${S.tip}" data-a="tip">Serviço opcional de 10%</button><span>${brl(fee())}</span></div>`:''}<div class="row" style="font-size:20px"><b>Total</b><b>${brl(sum()+fee())}</b></div>${w?`<div class="g2"><label>Seu nome<input id="who" maxlength="40" autocomplete="off" value="${esc(S.who)}"></label><label>Mesa ou quarto<input id="where" maxlength="30" autocomplete="off" placeholder="Ex.: mesa 4" value="${esc(S.where)}"></label></div><p class="err" id="cerr" role="alert"></p>`:''}<p class="mut">Pagamento no caixa.</p><button class="pri" data-a="send" ${S.shop.open?'':'disabled'}>${S.shop.open?(w?'Ver mensagem do WhatsApp':'Enviar para a cozinha'):'A casa está fechada'}</button>`:''}</div>`}
+if(s.k==='zap')return`<div class="in"><h2>Mensagem para a casa</h2><p class="mut">No uso real, isto abre o WhatsApp do restaurante. Nesta demonstração, nada é enviado.</p><p style="white-space:pre-wrap;background:var(--soft);border-radius:14px;padding:14px">${esc(s.t)}</p><button class="pri" data-a="close">Voltar ao cardápio</button></div>`;
+const o=S.orders.find(o=>o.n===s.n);return`<div class="in"><h2>Pedido nº ${s.n} enviado</h2><p>A cozinha já recebeu. Acompanhe por aqui e pague no caixa.</p>${o?steps(o):''}<p class="note">Para ver o outro lado, abra Dono, aba Pedidos, e avance a etapa.</p><button class="pri" data-a="close">Voltar ao cardápio</button></div>`}
 /* dono */
 const TABS={itens:'Itens',pedidos:'Pedidos',loja:'Loja'};
 function owner(){const nw=S.orders.filter(o=>!o.st).length;$('tabs').innerHTML=Object.entries(TABS).map(([k,t])=>`<button data-a="tab" data-id="${k}" aria-pressed="${U.tab===k}">${t}${k==='pedidos'&&nw?` (${nw} novo${nw>1?'s':''})`:''}</button>`).join('');
 const B=$('obody'),y=B.scrollTop;
 if(U.tab==='itens'){B.innerHTML=`<div class="tool"><input id="oq" type="search" placeholder="Buscar item" aria-label="Buscar item" value="${esc(U.oq)}"><button class="pri" data-a="new">Novo item</button></div>`+S.cats.map((c,ci)=>{const a=S.items.filter(i=>i.cat===c.id);return`<div class="grp"><div class="row"><h2>${esc(c.name)}</h2><button class="lnk" data-a="cat" data-id="${c.id}" aria-label="Editar categoria ${esc(c.name)}">Editar categoria</button></div>${a.map((i,x)=>`<div class="or ${i.on?'':'off'}" data-n="${esc(norm(i.name))}"><div class="pic">${pic(i)}</div><button class="ed" data-a="edit" data-id="${i.id}" aria-label="Editar ${esc(i.name)}"><h3>${esc(i.name)}</h3><span class="mut">${brl(i.price)}${i.star?' · em destaque':''}</span></button><div class="act"><button class="sw" role="switch" aria-checked="${i.on}" data-a="on" data-id="${i.id}" aria-label="${esc(i.name)} disponível">${i.on?'À venda':'Esgotado'}</button><span><button class="sm" data-a="up" data-id="${i.id}" ${x?'':'disabled'} aria-label="Subir ${esc(i.name)}">↑</button><button class="sm" data-a="dn" data-id="${i.id}" ${x<a.length-1?'':'disabled'} aria-label="Descer ${esc(i.name)}">↓</button></span></div></div>`).join('')||'<p class="mut">Nenhum item nesta categoria.</p>'}</div>`}).join('')+`<p style="margin-top:20px"><button class="sec" data-a="cat">Nova categoria</button></p>`;filt()}
 else if(U.tab==='pedidos'){const A=S.orders.filter(o=>o.st<3),Z=S.orders.filter(o=>o.st>2);const k=o=>`<div class="ord ${o.st?'':'novo'}"><div class="row"><h2>Mesa ${esc(o.table)}</h2><span class="mut">nº ${o.n}</span></div><ul>${o.lines.map(l=>`<li><b>${l.q}×</b> ${esc(l.name)}${l.obs?`<br><small class="mut">${esc(l.obs)}</small>`:''}</li>`).join('')}</ul><div class="row"><span>${FLOW[o.st]}</span><b>${brl(o.lines.reduce((a,l)=>a+l.q*l.price,o.fee||0))}</b></div>${o.st<3?`<button class="pri" data-a="adv" data-id="${o.n}">${['Começar preparo','Marcar pronto','Marcar entregue'][o.st]}</button>`:''}</div>`;
-B.innerHTML=`<p class="note">${S.shop.mode==='mesa'?'<b>Suposição:</b> o pedido do cliente cai aqui e a equipe avança as etapas.':'<b>Próxima etapa:</b> na primeira versão os pedidos chegam pelo WhatsApp. Estes são exemplos do pedido na mesa. Para testar, escolha essa opção na aba Loja.'}</p>${A.length?`<div class="ords">${A.map(k).join('')}</div>`:'<p style="margin-top:18px">Nenhum pedido em aberto.</p>'}${Z.length?`<h2 style="margin-top:26px;font-size:21px">Entregues</h2><div class="ords">${Z.map(k).join('')}</div>`:''}`}
+B.innerHTML=`<p class="note">${S.shop.mode==='mesa'?'O pedido do cliente cai aqui e a equipe avança as etapas.':'<b>Em breve:</b> hoje os pedidos chegam pelo WhatsApp. Estes são exemplos do pedido na mesa. Para testar, escolha essa opção na aba Loja.'}</p>${A.length?`<div class="ords">${A.map(k).join('')}</div>`:'<p style="margin-top:18px">Nenhum pedido em aberto.</p>'}${Z.length?`<h2 style="margin-top:26px;font-size:21px">Entregues</h2><div class="ords">${Z.map(k).join('')}</div>`:''}`}
 else{const s=S.shop,R=(v,t,d)=>`<label><input type="radio" name="mode" value="${v}" ${s.mode===v?'checked':''}><span>${t}<span>${d}</span></span></label>`;
 B.innerHTML=`<div style="display:grid;gap:22px;max-width:640px"><button class="sw" role="switch" aria-checked="${s.open}" data-a="open" style="justify-self:start">${s.open?'Casa aberta, recebendo pedidos':'Casa fechada, só consulta'}</button><div class="g2"><label>Nome da casa<input id="s-name" data-s="name" maxlength="40" value="${esc(s.name)}"></label><label>Frase curta<input id="s-line" data-s="line" maxlength="60" value="${esc(s.line)}"></label><label>Horário mostrado<input id="s-hours" data-s="hours" maxlength="60" value="${esc(s.hours)}"></label></div>
-<fieldset class="opt"><legend>Como o cliente pede</legend>${R('ver','Só consulta','O cliente vê o cardápio e chama o garçom.')}${R('mesa','Pedido na mesa','Próxima etapa. O pedido vai do celular para a cozinha.')}${R('zap','Pedido por WhatsApp','Primeira versão. O pedido chega como mensagem pronta para a casa.')}</fieldset>
-<button class="sw" role="switch" aria-checked="${s.fee}" data-a="fee" style="justify-self:start">Sugerir serviço de 10%, opcional</button><div><button class="sec" data-a="reset">Restaurar o exemplo</button><p class="mut" style="margin-top:6px">Desfaz tudo o que você mudou no protótipo.</p></div></div>`}
+<fieldset class="opt"><legend>Como o cliente pede</legend>${R('ver','Só consulta','O cliente vê o cardápio e chama o garçom.')}${R('mesa','Pedido na mesa','Em breve. O pedido vai do celular para a cozinha.')}${R('zap','Pedido por WhatsApp','O pedido chega como mensagem pronta para a casa.')}</fieldset>
+<button class="sw" role="switch" aria-checked="${s.fee}" data-a="fee" style="justify-self:start">Sugerir serviço de 10%, opcional</button><div><button class="sec" data-a="reset">Restaurar o exemplo</button><p class="mut" style="margin-top:6px">Desfaz tudo o que você mudou na demonstração.</p></div></div>`}
 B.scrollTop=y}
 function filt(){const q=norm(U.oq.trim());document.querySelectorAll('#obody .or').forEach(e=>e.hidden=!e.dataset.n.includes(q));document.querySelectorAll('#obody .grp').forEach(g=>g.hidden=!!q&&!g.querySelector('.or:not([hidden])'))}
 function oSheet(){const s=U.os;if(!s)return'';
@@ -245,9 +226,8 @@ document.addEventListener('input',e=>{const t=e.target;if(t.id==='q'){list();con
 document.addEventListener('change',e=>{const t=e.target;if(t.name==='mode'){S.shop.mode=t.value;U.cs=null;save();head();cart();sheets()}
 if(t.id==='file'&&t.files[0]){const u=URL.createObjectURL(t.files[0]),m=new Image(),me=U.os;m.onload=()=>{if(U.os!==me)return;const c=document.createElement('canvas'),z=Math.min(m.width,m.height);c.width=c.height=480;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,480,480);x.drawImage(m,(m.width-z)/2,(m.height-z)/2,z,z,0,0,480,480);grab();U.os.d.img=c.toDataURL('image/jpeg',.78);URL.revokeObjectURL(u);sheets()};m.onerror=()=>{if($('err'))$('err').textContent='Não consegui abrir essa imagem. Use JPG ou PNG.'};m.src=u}});
 $('scr').addEventListener('scroll',spy,{passive:true});
-const route=()=>{const h=location.hash.slice(1);if(['cliente','dono','falta'].includes(h))go(h)};
+const route=()=>{const h=location.hash.slice(1);if(['cliente','dono'].includes(h))go(h)};
 addEventListener('hashchange',route);addEventListener('resize',nav);
-$('cred').innerHTML=[['Capa',19781596],...Object.values(ART).filter(a=>a[1])].map(a=>`<a href="https://www.pexels.com/photo/${a[1]}/">${a[0]}</a>`).join(', ')+'.';
 const start=d=>{if(d?.U)U={...U,...d.U};route();draw()};
 window.claude?.hot?.snapshot?.(()=>{grab();return{U}});
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
