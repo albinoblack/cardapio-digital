@@ -3,12 +3,13 @@
 <title>Cardápio</title>
 <meta name="description" content="Cardápio digital da casa.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" id="letra">
 <link rel="stylesheet" href="/app.css">
+<link rel="stylesheet" href="/temas.css">
 </head><body data-app="cliente">
 <main data-v="cliente" class="so">
-<section id="cli" aria-label="Cardápio"><div class="phone"><div class="scr" id="scr"><header class="hero" id="hero"></header><div id="track"></div>
-<div class="bar"><input id="q" type="search" placeholder="Buscar no cardápio" aria-label="Buscar no cardápio"><div class="chips" id="chips"></div></div><div id="list"></div></div><div id="cart"></div><div id="csheet"></div></div></section>
+<section id="cli" aria-label="Cardápio"><div class="phone"><div class="scr" id="scr"><header class="topo" id="hero"></header><div class="busca" id="busca" hidden><input id="q" type="search" placeholder="Buscar no cardápio" aria-label="Buscar no cardápio"><button id="fechaq" data-a="busca">Fechar</button></div>
+<nav class="chips" id="chips" aria-label="Categorias"></nav><div id="track"></div><div id="list"></div></div><aside id="lado"></aside><div id="cart"></div><div id="csheet"></div></div></section>
 </main>
 <div id="toast" role="status"></div>
 <script src="/qrcode.js"></script>
