@@ -47,9 +47,9 @@ O SQL fica em `banco/`, e não em `supabase/migrations/`, para que a ligação d
 | Script | Situação | O que faz |
 | --- | --- | --- |
 | `001_inicial.sql` | Aplicado em 29/12/2026 | Tabelas, regras e funções. |
-| `002_pedidos_confiaveis.sql` | **Ainda não aplicado em produção** | Chave do pedido, conferência de preço, cancelamento, horários de cada etapa, histórico e resumo. Só acrescenta: não apaga pedido nem cardápio. |
+| `002_pedidos_confiaveis.sql` | Aplicado em 30/12/2026 | Chave do pedido, conferência de preço, cancelamento, horários de cada etapa, histórico e resumo. Só acrescenta: não apaga pedido nem cardápio. |
 
-O `002` precisa rodar **antes** de publicar esta versão do site. O site anterior continua funcionando com ele aplicado.
+Em outro projeto, rode os dois antes de publicar o site.
 
 ## Temas
 
